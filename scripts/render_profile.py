@@ -118,15 +118,16 @@ def render_stats(data: dict) -> str:
 
     lang_rows = []
     y = 74
-    for name, pct in data["top_langs"]:
+    for idx, (name, pct) in enumerate(data["top_langs"]):
         color = lang_colors.get(name, "#58a6ff")
         bar_w = max(10, int(pct * 3.1))
+        delay = f"{idx * 0.25:.2f}s"
         lang_rows.append(f"""
     <circle cx="536" cy="{y - 4}" r="4" fill="{color}"/>
     <text x="548" y="{y}" class="mono-label">{escape(name)}</text>
     <text x="960" y="{y}" text-anchor="end" class="mono-dim">{pct}%</text>
     <rect x="532" y="{y + 7}" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="{y + 7}" width="{bar_w}" height="6" rx="3" fill="{color}" opacity="0.9"/>""")
+    <rect class="bar-grow" style="animation-delay:{delay}" x="532" y="{y + 7}" width="{bar_w}" height="6" rx="3" fill="{color}" opacity="0.9"/>""")
         y += 32
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 206" width="100%" height="206">
@@ -135,6 +136,8 @@ def render_stats(data: dict) -> str:
     .big-num {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 28px; font-weight: 700; fill: #f0f6fc; letter-spacing: -0.5px; }}
     .mono-label {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 500; fill: #e6edf3; }}
     .mono-dim {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; }}
+    .bar-grow {{ transform-box: fill-box; transform-origin: left center; animation: growBar 5s ease-in-out infinite alternate; }}
+    @keyframes growBar {{ 0% {{ transform: scaleX(0.88); opacity: 0.78; }} 100% {{ transform: scaleX(1); opacity: 1; }} }}
   </style>
 
   <rect x="1" y="1" width="998" height="204" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
@@ -200,12 +203,11 @@ def render_heatmap(data: dict) -> str:
             y = start_y + di * step
             lvl = day.get("contributionLevel", "NONE")
             color = level_colors.get(lvl, "#161b22")
-            cls = ""
-            if lvl == "FOURTH_QUARTILE":
-                cls = ' class="hot-cell"'
-            elif lvl == "THIRD_QUARTILE":
-                cls = ' class="warm-cell"'
-            cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{color}"{cls}/>')
+            if lvl != "NONE":
+                delay = f"{(wi / 52.0) * 7.0:.2f}s"
+                cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{color}" class="active-cell" style="animation-delay:{delay}"/>')
+            else:
+                cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{color}"/>')
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 206" width="100%" height="206">
   <defs>
@@ -223,15 +225,11 @@ def render_heatmap(data: dict) -> str:
     .kicker {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.4px; }}
     .mono-dim {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 10.5px; fill: #6e7681; }}
     .mono-val {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; fill: #e6edf3; }}
-    .hot-cell {{ animation: hotPulse 2.6s ease-in-out infinite alternate; }}
-    .warm-cell {{ animation: warmPulse 3.4s ease-in-out infinite alternate; }}
-    @keyframes hotPulse {{
-      0% {{ opacity: 0.72; }}
-      100% {{ opacity: 1; }}
-    }}
-    @keyframes warmPulse {{
-      0% {{ opacity: 0.78; }}
-      100% {{ opacity: 1; }}
+    .active-cell {{ animation: cellWave 7s ease-in-out infinite; }}
+    @keyframes cellWave {{
+      0%, 100% {{ opacity: 0.72; }}
+      10% {{ opacity: 1; }}
+      24% {{ opacity: 0.72; }}
     }}
     .scanner {{
       animation: sweepX 7s linear infinite;

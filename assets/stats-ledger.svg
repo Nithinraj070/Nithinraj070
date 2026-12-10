@@ -4,6 +4,8 @@
     .big-num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 28px; font-weight: 700; fill: #f0f6fc; letter-spacing: -0.5px; }
     .mono-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 500; fill: #e6edf3; }
     .mono-dim { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; }
+    .bar-grow { transform-box: fill-box; transform-origin: left center; animation: growBar 5s ease-in-out infinite alternate; }
+    @keyframes growBar { 0% { transform: scaleX(0.88); opacity: 0.78; } 100% { transform: scaleX(1); opacity: 1; } }
   </style>
 
   <rect x="1" y="1" width="998" height="204" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
@@ -13,11 +15,11 @@
   <text x="36" y="34" class="kicker">GITHUB SNAPSHOT</text>
 
   <rect x="36" y="50" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-  <text x="54" y="80" class="big-num">150</text>
+  <text x="54" y="80" class="big-num">151</text>
   <text x="54" y="99" class="kicker">CONTRIBUTIONS</text>
 
   <rect x="252" y="50" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-  <text x="270" y="80" class="big-num">30</text>
+  <text x="270" y="80" class="big-num">29</text>
   <text x="270" y="99" class="kicker">ACTIVE DAYS</text>
 
   <rect x="36" y="124" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
@@ -30,26 +32,26 @@
 
   <!-- Right: Language Breakdown -->
   <text x="532" y="34" class="kicker">LANGUAGE MIX</text>
-  <text x="960" y="34" text-anchor="end" class="mono-dim">2026-12-10 12:48 UTC</text>
+  <text x="960" y="34" text-anchor="end" class="mono-dim">2026-12-10 12:54 UTC</text>
   
     <circle cx="536" cy="70" r="4" fill="#00ADD8"/>
     <text x="548" y="74" class="mono-label">Go</text>
     <text x="960" y="74" text-anchor="end" class="mono-dim">75%</text>
     <rect x="532" y="81" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="81" width="232" height="6" rx="3" fill="#00ADD8" opacity="0.9"/>
+    <rect class="bar-grow" style="animation-delay:0.00s" x="532" y="81" width="232" height="6" rx="3" fill="#00ADD8" opacity="0.9"/>
     <circle cx="536" cy="102" r="4" fill="#3572A5"/>
     <text x="548" y="106" class="mono-label">Python</text>
     <text x="960" y="106" text-anchor="end" class="mono-dim">21%</text>
     <rect x="532" y="113" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="113" width="65" height="6" rx="3" fill="#3572A5" opacity="0.9"/>
+    <rect class="bar-grow" style="animation-delay:0.25s" x="532" y="113" width="65" height="6" rx="3" fill="#3572A5" opacity="0.9"/>
     <circle cx="536" cy="134" r="4" fill="#58a6ff"/>
     <text x="548" y="138" class="mono-label">Astro</text>
     <text x="960" y="138" text-anchor="end" class="mono-dim">4%</text>
     <rect x="532" y="145" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="145" width="12" height="6" rx="3" fill="#58a6ff" opacity="0.9"/>
+    <rect class="bar-grow" style="animation-delay:0.50s" x="532" y="145" width="12" height="6" rx="3" fill="#58a6ff" opacity="0.9"/>
     <circle cx="536" cy="166" r="4" fill="#f1e05a"/>
     <text x="548" y="170" class="mono-label">JavaScript</text>
     <text x="960" y="170" text-anchor="end" class="mono-dim">1%</text>
     <rect x="532" y="177" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="177" width="10" height="6" rx="3" fill="#f1e05a" opacity="0.9"/>
+    <rect class="bar-grow" style="animation-delay:0.75s" x="532" y="177" width="10" height="6" rx="3" fill="#f1e05a" opacity="0.9"/>
 </svg>
