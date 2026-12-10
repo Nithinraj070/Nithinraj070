@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Generates live GitHub stats & contribution heatmap SVGs for Nithinraj070."""
+"""Generates live GitHub stats & animated contribution heatmap SVGs for Nithinraj070."""
 
 import json
 import os
 import urllib.request
-import urllib.error
 from datetime import datetime, timezone
 from html import escape
 
@@ -45,7 +44,6 @@ def fetch_data():
     public_repos = user.get("public_repos", len(repos))
     followers = user.get("followers", 0)
 
-    # Language bytes across non-excluded public repos
     lang_bytes: dict[str, int] = {}
     for r in repos:
         name = r.get("name", "")
@@ -60,17 +58,8 @@ def fetch_data():
             pass
 
     total_bytes = sum(lang_bytes.values()) or 1
-    top_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:5]
+    top_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:4]
 
-    # Recent pushes sorted by pushed_at
-    recent = [
-        r for r in repos
-        if not r.get("fork") and r.get("name") != USERNAME
-    ]
-    recent.sort(key=lambda r: r.get("pushed_at", ""), reverse=True)
-    recent = recent[:5]
-
-    # Contribution calendar via GraphQL (requires token)
     weeks = []
     total_contribs = 0
     active_days = 0
@@ -110,99 +99,89 @@ def fetch_data():
         "repos": public_repos,
         "followers": followers,
         "top_langs": [(k, round(v * 100 / total_bytes)) for k, v in top_langs],
-        "recent": recent,
         "weeks": weeks,
         "total_contribs": total_contribs,
         "active_days": active_days,
     }
 
 
-def render_ledger(data: dict) -> str:
+def render_stats(data: dict) -> str:
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    lang_colors = {
+        "Go": "#00ADD8",
+        "Python": "#3572A5",
+        "Dart": "#00B4AB",
+        "Java": "#b07219",
+        "TypeScript": "#3178c6",
+        "JavaScript": "#f1e05a",
+    }
+
     lang_rows = []
-    y = 132
+    y = 74
     for name, pct in data["top_langs"]:
-        bar_w = max(8, int(pct * 2.5))
+        color = lang_colors.get(name, "#58a6ff")
+        bar_w = max(10, int(pct * 3.1))
         lang_rows.append(f"""
-    <text x="36" y="{y}" class="mono-label">{escape(name.lower())}</text>
-    <rect x="130" y="{y - 8}" width="250" height="5" rx="2.5" fill="#161b22"/>
-    <rect x="130" y="{y - 8}" width="{bar_w}" height="5" rx="2.5" fill="#58a6ff"/>
-    <text x="415" y="{y}" text-anchor="end" class="mono-dim">{pct}%</text>""")
-        y += 24
+    <circle cx="536" cy="{y - 4}" r="4" fill="{color}"/>
+    <text x="548" y="{y}" class="mono-label">{escape(name)}</text>
+    <text x="960" y="{y}" text-anchor="end" class="mono-dim">{pct}%</text>
+    <rect x="532" y="{y + 7}" width="428" height="6" rx="3" fill="#161b22"/>
+    <rect x="532" y="{y + 7}" width="{bar_w}" height="6" rx="3" fill="{color}" opacity="0.9"/>""")
+        y += 32
 
-    push_rows = []
-    py = 78
-    for r in data["recent"]:
-        name = r.get("name", "")
-        lang = r.get("language") or "text"
-        pushed = (r.get("pushed_at") or "")[:10]
-        dt_fmt = pushed[5:].replace("-", ".") if len(pushed) >= 10 else pushed
-        desc = (r.get("description") or "No description").strip()
-        if len(desc) > 46:
-            desc = desc[:43] + "..."
-        push_rows.append(f"""
-    <text x="530" y="{py}" class="mono-accent">{escape(dt_fmt)}</text>
-    <text x="582" y="{py}" class="item-title">{escape(name)}</text>
-    <text x="964" y="{py}" text-anchor="end" class="mono-dim">{escape(lang.lower())}</text>
-    <text x="582" y="{py + 15}" class="item-desc">{escape(desc)}</text>""")
-        py += 36
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 264" width="100%" height="264">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 206" width="100%" height="206">
   <style>
-    .kicker {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.5px; }}
-    .big-num {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 32px; font-weight: 700; fill: #f0f6fc; letter-spacing: -0.5px; }}
-    .mono-label {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #c9d1d9; }}
-    .mono-dim {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; fill: #6e7681; }}
-    .mono-accent {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; fill: #58a6ff; }}
-    .item-title {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 600; fill: #f0f6fc; }}
-    .item-desc {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #8b949e; }}
+    .kicker {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.4px; }}
+    .big-num {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 28px; font-weight: 700; fill: #f0f6fc; letter-spacing: -0.5px; }}
+    .mono-label {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 500; fill: #e6edf3; }}
+    .mono-dim {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; }}
   </style>
 
-  <!-- Outer Container -->
-  <rect x="1" y="1" width="998" height="262" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
-  <line x1="485" y1="22" x2="485" y2="242" stroke="#21262d" stroke-width="1"/>
+  <rect x="1" y="1" width="998" height="204" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <line x1="490" y1="24" x2="490" y2="182" stroke="#21262d" stroke-width="1"/>
 
-  <!-- Left Panel: Numbers & Languages -->
-  <text x="36" y="34" class="kicker">OVERVIEW</text>
-  <text x="415" y="34" text-anchor="end" class="mono-dim">public github</text>
+  <!-- Left: 2x2 Stat Tiles -->
+  <text x="36" y="34" class="kicker">GITHUB SNAPSHOT</text>
 
-  <text x="36" y="74" class="big-num">{data['stars']}</text>
-  <text x="36" y="92" class="kicker">STARS</text>
+  <rect x="36" y="50" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <text x="54" y="80" class="big-num">{data['total_contribs']}</text>
+  <text x="54" y="99" class="kicker">CONTRIBUTIONS</text>
 
-  <text x="165" y="74" class="big-num">{data['repos']}</text>
-  <text x="165" y="92" class="kicker">REPOS</text>
+  <rect x="252" y="50" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <text x="270" y="80" class="big-num">{data['active_days']}</text>
+  <text x="270" y="99" class="kicker">ACTIVE DAYS</text>
 
-  <text x="295" y="74" class="big-num">{data['followers']}</text>
-  <text x="295" y="92" class="kicker">FOLLOWERS</text>
+  <rect x="36" y="124" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <text x="54" y="154" class="big-num">{data['repos']}</text>
+  <text x="54" y="173" class="kicker">PUBLIC REPOS</text>
 
-  <text x="36" y="114" class="kicker">LANGUAGES BY BYTES</text>
+  <rect x="252" y="124" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <text x="270" y="154" class="big-num">{data['followers']}</text>
+  <text x="270" y="173" class="kicker">FOLLOWERS</text>
+
+  <!-- Right: Language Breakdown -->
+  <text x="532" y="34" class="kicker">LANGUAGE MIX</text>
+  <text x="960" y="34" text-anchor="end" class="mono-dim">{escape(now_str)}</text>
   {''.join(lang_rows)}
-
-  <!-- Right Panel: Recent Pushes -->
-  <text x="530" y="34" class="kicker">RECENT PUSHES</text>
-  <text x="964" y="34" text-anchor="end" class="mono-dim">updated {escape(now_str)}</text>
-  {''.join(push_rows)}
 </svg>
 """
 
 
 def render_heatmap(data: dict) -> str:
-    weeks = data.get("weeks", [])
+    weeks = data.get("weeks", [])[-52:]
     level_colors = {
         "NONE": "#161b22",
-        "FIRST_QUARTILE": "#0e4429",
-        "SECOND_QUARTILE": "#006d32",
-        "THIRD_QUARTILE": "#26a641",
-        "FOURTH_QUARTILE": "#39d353",
+        "FIRST_QUARTILE": "#0a3069",
+        "SECOND_QUARTILE": "#1f6feb",
+        "THIRD_QUARTILE": "#388bfd",
+        "FOURTH_QUARTILE": "#58a6ff",
     }
     cells = []
     month_labels = []
     seen_months = set()
 
-    # Show up to last 52 weeks
-    weeks = weeks[-52:]
     start_x = 58
-    start_y = 58
+    start_y = 60
     step = 17
     size = 13
 
@@ -215,40 +194,78 @@ def render_heatmap(data: dict) -> str:
                 ym = dt[:7]
                 if ym not in seen_months:
                     seen_months.add(ym)
-                    m_name = datetime.strptime(ym, "%Y-%m").strftime("%b").lower()
-                    month_labels.append(f'<text x="{x}" y="46" class="mono-dim">{m_name}</text>')
+                    m_name = datetime.strptime(ym, "%Y-%m").strftime("%b")
+                    month_labels.append(f'<text x="{x}" y="48" class="mono-dim">{m_name}</text>')
         for di, day in enumerate(days):
             y = start_y + di * step
             lvl = day.get("contributionLevel", "NONE")
             color = level_colors.get(lvl, "#161b22")
-            cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="2.5" fill="{color}"/>')
+            cls = ""
+            if lvl == "FOURTH_QUARTILE":
+                cls = ' class="hot-cell"'
+            elif lvl == "THIRD_QUARTILE":
+                cls = ' class="warm-cell"'
+            cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{color}"{cls}/>')
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 198" width="100%" height="198">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 206" width="100%" height="206">
+  <defs>
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="gridClip">
+      <rect x="54" y="56" width="890" height="124" rx="4"/>
+    </clipPath>
+  </defs>
+
   <style>
-    .kicker {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.5px; }}
+    .kicker {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.4px; }}
     .mono-dim {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 10.5px; fill: #6e7681; }}
-    .mono-val {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; fill: #c9d1d9; }}
+    .mono-val {{ font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; fill: #e6edf3; }}
+    .hot-cell {{ animation: hotPulse 2.6s ease-in-out infinite alternate; }}
+    .warm-cell {{ animation: warmPulse 3.4s ease-in-out infinite alternate; }}
+    @keyframes hotPulse {{
+      0% {{ opacity: 0.72; }}
+      100% {{ opacity: 1; }}
+    }}
+    @keyframes warmPulse {{
+      0% {{ opacity: 0.78; }}
+      100% {{ opacity: 1; }}
+    }}
+    .scanner {{
+      animation: sweepX 7s linear infinite;
+    }}
+    @keyframes sweepX {{
+      0% {{ transform: translateX(-140px); }}
+      100% {{ transform: translateX(960px); }}
+    }}
   </style>
 
-  <rect x="1" y="1" width="998" height="196" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <rect x="1" y="1" width="998" height="204" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
 
-  <text x="36" y="28" class="kicker">CONTRIBUTION GRAPH</text>
-  <text x="964" y="28" text-anchor="end" class="mono-val">{data['total_contribs']} contributions · {data['active_days']} active days</text>
+  <text x="36" y="28" class="kicker">CONTRIBUTION TELEMETRY</text>
+  <text x="960" y="28" text-anchor="end" class="mono-val">{data['total_contribs']} contributions · {data['active_days']} active days</text>
 
-  <text x="24" y="83" class="mono-dim">mon</text>
-  <text x="24" y="117" class="mono-dim">wed</text>
-  <text x="24" y="151" class="mono-dim">fri</text>
+  <text x="24" y="85" class="mono-dim">Mon</text>
+  <text x="24" y="119" class="mono-dim">Wed</text>
+  <text x="24" y="153" class="mono-dim">Fri</text>
 
   {''.join(month_labels)}
   {''.join(cells)}
 
-  <text x="840" y="184" class="mono-dim">less</text>
-  <rect x="872" y="175" width="11" height="11" rx="2" fill="#161b22"/>
-  <rect x="887" y="175" width="11" height="11" rx="2" fill="#0e4429"/>
-  <rect x="902" y="175" width="11" height="11" rx="2" fill="#006d32"/>
-  <rect x="917" y="175" width="11" height="11" rx="2" fill="#26a641"/>
-  <rect x="932" y="175" width="11" height="11" rx="2" fill="#39d353"/>
-  <text x="950" y="184" class="mono-dim">more</text>
+  <!-- Animated Radar Sweep across the heatmap -->
+  <g clip-path="url(#gridClip)">
+    <rect class="scanner" x="54" y="56" width="110" height="124" fill="url(#scanBeam)"/>
+  </g>
+
+  <text x="836" y="191" class="mono-dim">Less</text>
+  <rect x="870" y="182" width="11" height="11" rx="2.5" fill="#161b22"/>
+  <rect x="885" y="182" width="11" height="11" rx="2.5" fill="#0a3069"/>
+  <rect x="900" y="182" width="11" height="11" rx="2.5" fill="#1f6feb"/>
+  <rect x="915" y="182" width="11" height="11" rx="2.5" fill="#388bfd"/>
+  <rect x="930" y="182" width="11" height="11" rx="2.5" fill="#58a6ff"/>
+  <text x="948" y="191" class="mono-dim">More</text>
 </svg>
 """
 
@@ -257,11 +274,11 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     data = fetch_data()
     with open(os.path.join(OUT_DIR, "stats-ledger.svg"), "w", encoding="utf-8") as f:
-        f.write(render_ledger(data))
+        f.write(render_stats(data))
     if data["weeks"]:
         with open(os.path.join(OUT_DIR, "heatmap.svg"), "w", encoding="utf-8") as f:
             f.write(render_heatmap(data))
-    print("Generated stats-ledger.svg and heatmap.svg")
+    print("Generated stats-ledger.svg and animated heatmap.svg")
 
 
 if __name__ == "__main__":
