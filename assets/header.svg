@@ -1,72 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="100%" height="240" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 164" width="100%" height="164">
   <defs>
-    <radialGradient id="heroGlow" cx="50%" cy="35%" r="60%">
-      <stop offset="0%" stop-color="#0f2537"/>
-      <stop offset="55%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#0d1117"/>
-    </radialGradient>
-    <linearGradient id="strokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0d1117" stop-opacity="0"/>
-      <stop offset="20%" stop-color="#1f6feb" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.95"/>
-      <stop offset="80%" stop-color="#1f6feb" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="waveFill" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="50%" stop-color="#161b22"/>
-      <stop offset="100%" stop-color="#0d1117"/>
-    </linearGradient>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#30363d" fill-opacity="0.5"/>
-    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1078" height="162" rx="12"/>
+    </clipPath>
   </defs>
 
   <style>
-    .pill-text {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 13px;
-      font-weight: 500;
-      fill: #58a6ff;
-      letter-spacing: 0.8px;
-    }
-    .title {
+    .name {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 56px;
-      font-weight: 800;
+      font-size: 38px;
+      font-weight: 700;
       fill: #f0f6fc;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.7px;
     }
-    .subtitle {
+    .bio {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 18px;
+      font-size: 15.5px;
       font-weight: 400;
       fill: #8b949e;
-      letter-spacing: 1.5px;
     }
-    .shimmer {
-      animation: glowPulse 5s ease-in-out infinite alternate;
+    .meta {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 12.5px;
+      fill: #6e7681;
     }
-    @keyframes glowPulse {
-      0% { opacity: 0.45; }
-      100% { opacity: 1; }
+    .pulse {
+      animation: pulseAnim 2.8s ease-in-out infinite;
+    }
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
   </style>
 
-  <!-- Seamless GitHub Dark Canvas -->
-  <rect width="1200" height="240" fill="url(#heroGlow)"/>
-  <rect width="1200" height="200" fill="url(#dots)"/>
+  <!-- Matte GitHub Dark Card -->
+  <rect x="1" y="1" width="1078" height="162" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
 
-  <!-- Subtle Geometric Horizon Wave -->
-  <path fill="url(#waveFill)" d="M0,192 C300,158 520,218 820,180 C1000,158 1110,196 1200,182 L1200,240 L0,240 Z"/>
-  <path class="shimmer" fill="none" stroke="url(#strokeGrad)" stroke-width="1.5" d="M0,192 C300,158 520,218 820,180 C1000,158 1110,196 1200,182"/>
-  <path fill="#0d1117" d="M0,210 C340,185 580,232 880,198 C1040,180 1130,208 1200,198 L1200,240 L0,240 Z"/>
+  <!-- Subtle monochrome topographic contours on the right -->
+  <g clip-path="url(#cardClip)" fill="none" stroke="#21262d" stroke-width="1">
+    <path d="M 680 175 C 740 110, 820 140, 890 80 C 950 30, 1020 55, 1100 -10"/>
+    <path d="M 730 175 C 790 120, 855 148, 920 92 C 980 42, 1040 68, 1110 10"/>
+    <path d="M 780 175 C 835 130, 890 156, 950 106 C 1005 60, 1060 82, 1120 32"/>
+    <path d="M 830 175 C 880 140, 925 162, 980 120 C 1030 80, 1080 96, 1130 56"/>
+  </g>
 
-  <!-- Monospace handle pill -->
-  <rect x="520" y="34" width="160" height="26" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <text x="600" y="51" text-anchor="middle" class="pill-text">@Nithinraj070</text>
+  <!-- Left-aligned editorial typography -->
+  <text x="40" y="64" class="name">Nithinraj P</text>
+  <text x="40" y="96" class="bio">Building security tools and cross-platform mobile apps.</text>
 
-  <!-- Name & Role -->
-  <text x="600" y="114" text-anchor="middle" class="title">Nithinraj P</text>
-  <text x="600" y="148" text-anchor="middle" class="subtitle">SECURITY TOOLING  •  MOBILE  •  BACKEND</text>
+  <!-- Live dot + stack -->
+  <circle class="pulse" cx="46" cy="124" r="3.5" fill="#3fb950"/>
+  <text x="58" y="128" class="meta">Java · Python · Dart · Flutter · Git</text>
+
+  <!-- Minimalist geometric 'N' monogram -->
+  <g transform="translate(972, 50)">
+    <rect width="64" height="64" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <path d="M21 44 V20 L43 44 V20" fill="none" stroke="#f0f6fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
