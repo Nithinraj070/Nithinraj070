@@ -10,48 +10,28 @@
   </a>
 </div>
 
----
+<br/>
 
-## Featured Projects
+<!-- Featured Projects (Borderless SVG Cards) -->
+<div align="center">
+  <a href="https://github.com/Nithinraj070/CTFProof-v1">
+    <img src="https://raw.githubusercontent.com/Nithinraj070/Nithinraj070/main/assets/card-ctfproof.svg" width="49%" alt="CTFProof" />
+  </a>
+  <a href="https://play.google.com/store/apps/details?id=com.gamemetrics.app">
+    <img src="https://raw.githubusercontent.com/Nithinraj070/Nithinraj070/main/assets/card-gamemetrics.svg" width="49%" alt="GameMetrics" />
+  </a>
+</div>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🛡️ CTFProof</h3>
-      <p>Offline-first Go tool that validates CTF challenge releases, inspects strict ZIP archives, and detects exposed flags and credentials without revealing secret values.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Go-161b22?style=flat-square&logo=go&logoColor=00ADD8" alt="Go" />
-        <img src="https://img.shields.io/badge/Security-161b22?style=flat-square" alt="Security" />
-        <img src="https://img.shields.io/badge/MIT-161b22?style=flat-square" alt="MIT License" />
-      </p>
-      <a href="https://github.com/Nithinraj070/CTFProof-v1">Repository →</a> &nbsp;|&nbsp;
-      <a href="https://github.com/Nithinraj070/CTFProof-v1/releases">Releases (v1.1.0) →</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🎮 GameMetrics</h3>
-      <p>Personal gaming companion and library tracker across Android and web — featuring Steam sync, playtime analytics, backlog tracking, and achievements.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Flutter-161b22?style=flat-square&logo=flutter&logoColor=38bdf8" alt="Flutter" />
-        <img src="https://img.shields.io/badge/Dart-161b22?style=flat-square&logo=dart&logoColor=0175C2" alt="Dart" />
-        <img src="https://img.shields.io/badge/Steam_API-161b22?style=flat-square&logo=steam&logoColor=ffffff" alt="Steam API" />
-      </p>
-      <a href="https://play.google.com/store/apps/details?id=com.gamemetrics.app">Get it on Google Play →</a>
-    </td>
-  </tr>
-</table>
+<br/>
 
----
-
-## Tech Stack
-
+<!-- Tech Stack -->
 <div align="center">
   <img src="https://skillicons.dev/icons?i=java,python,dart,flutter,git&theme=dark" alt="Tech Stack" />
 </div>
 
----
+<br/>
 
-## GitHub Stats
-
+<!-- GitHub Stats & Snake -->
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nithinraj070/Nithinraj070/main/profile-summary-card-output/github_dark/3-stats.svg" />
@@ -75,10 +55,9 @@
   </picture>
 </div>
 
----
+<br/>
 
-## Connect
-
+<!-- Connect -->
 <div align="center">
   <a href="https://github.com/Nithinraj070"><img src="https://img.shields.io/badge/GitHub-161b22?style=for-the-badge&logo=github&logoColor=f0f6fc" alt="GitHub" /></a>
   <a href="https://www.linkedin.com/in/nithinraj-p-a177a9421"><img src="https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge&logo=linkedin&logoColor=0a66c2" alt="LinkedIn" /></a>
