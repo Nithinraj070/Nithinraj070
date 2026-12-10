@@ -1,20 +1,14 @@
 <!-- Header -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Nithinraj070/Nithinraj070/main/assets/header.svg" width="100%" alt="Nithinraj P — Software Developer" />
+  <img src="https://raw.githubusercontent.com/Nithinraj070/Nithinraj070/main/assets/header.svg" width="100%" alt="Nithinraj P" />
 </div>
 
 <!-- Typing Animation -->
 <div align="center">
   <a href="https://github.com/Nithinraj070">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=850&color=58A6FF&center=true&vCenter=true&width=760&lines=Building+CTFProof+for+safe+CTF+releases;Shipping+GameMetrics+for+Android+on+Google+Play;Focused+on+security%2C+backend+%26+mobile" alt="Typing animation" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3000&pause=900&color=58A6FF&center=true&vCenter=true&width=720&lines=Building+CTFProof+for+safe+CTF+releases;Shipping+GameMetrics+for+Android+on+Google+Play;Focused+on+security%2C+backend+%26+mobile" alt="Typing animation" />
   </a>
 </div>
-
-<p align="center">
-  Building security tooling, mobile apps, and backend systems — currently focused on
-  <a href="https://github.com/Nithinraj070/CTFProof-v1"><strong>CTFProof</strong></a> and
-  <a href="https://play.google.com/store/apps/details?id=com.gamemetrics.app"><strong>GameMetrics</strong></a>.
-</p>
 
 ---
 

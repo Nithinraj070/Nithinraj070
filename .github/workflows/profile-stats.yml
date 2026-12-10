@@ -27,3 +27,5 @@ jobs:
           BRANCH_NAME: main
           TIME_ZONE: Asia/Kolkata
           ANIMATION: fade
+          EXCLUDE: HTML,CSS
+          EXCLUDE_REPOS: arrow-escape-privacy-policy,gamemetrics-privacy-policy,idk___111,GamVAULT,Nithinraj070

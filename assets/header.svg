@@ -1,69 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="260" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="100%" height="240" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#112233"/>
-      <stop offset="60%" stop-color="#0d1117"/>
+    <radialGradient id="heroGlow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#0f2537"/>
+      <stop offset="55%" stop-color="#0d1117"/>
       <stop offset="100%" stop-color="#0d1117"/>
     </radialGradient>
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="strokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0d1117" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#0366d6" stop-opacity="0.7"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
-      <stop offset="75%" stop-color="#0366d6" stop-opacity="0.7"/>
+      <stop offset="20%" stop-color="#1f6feb" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.95"/>
+      <stop offset="80%" stop-color="#1f6feb" stop-opacity="0.6"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#30363d" fill-opacity="0.45"/>
+    <linearGradient id="waveFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#30363d" fill-opacity="0.5"/>
     </pattern>
   </defs>
 
   <style>
-    .name {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 54px;
-      font-weight: 700;
-      fill: #f0f6fc;
+    .pill-text {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13px;
+      font-weight: 500;
+      fill: #58a6ff;
       letter-spacing: 0.8px;
     }
-    .role {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 16px;
-      font-weight: 500;
+    .title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      fill: #f0f6fc;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 400;
       fill: #8b949e;
-      letter-spacing: 2.2px;
+      letter-spacing: 1.5px;
     }
-    .bracket {
-      stroke: #30363d;
-      stroke-width: 1.5;
-      fill: none;
+    .shimmer {
+      animation: glowPulse 5s ease-in-out infinite alternate;
     }
-    .pulse {
-      animation: sweep 6s ease-in-out infinite alternate;
-    }
-    @keyframes sweep {
-      0% { opacity: 0.45; transform: translateY(0px); }
-      100% { opacity: 0.95; transform: translateY(-2px); }
+    @keyframes glowPulse {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
     }
   </style>
 
-  <!-- Seamless GitHub Dark background -->
-  <rect width="1200" height="260" fill="url(#glow)"/>
-  <rect width="1200" height="220" fill="url(#grid)"/>
+  <!-- Seamless GitHub Dark Canvas -->
+  <rect width="1200" height="240" fill="url(#heroGlow)"/>
+  <rect width="1200" height="200" fill="url(#dots)"/>
 
-  <!-- Subtle architectural corner brackets -->
-  <path class="bracket" d="M 60 56 L 60 36 L 90 36"/>
-  <path class="bracket" d="M 1140 56 L 1140 36 L 1110 36"/>
-  <path class="bracket" d="M 60 174 L 60 194 L 90 194"/>
-  <path class="bracket" d="M 1140 174 L 1140 194 L 1110 194"/>
+  <!-- Subtle Geometric Horizon Wave -->
+  <path fill="url(#waveFill)" d="M0,192 C300,158 520,218 820,180 C1000,158 1110,196 1200,182 L1200,240 L0,240 Z"/>
+  <path class="shimmer" fill="none" stroke="url(#strokeGrad)" stroke-width="1.5" d="M0,192 C300,158 520,218 820,180 C1000,158 1110,196 1200,182"/>
+  <path fill="#0d1117" d="M0,210 C340,185 580,232 880,198 C1040,180 1130,208 1200,198 L1200,240 L0,240 Z"/>
 
-  <!-- Subtle dark wave horizon -->
-  <path fill="#161b22" fill-opacity="0.75" d="M0,210 C280,175 480,235 760,198 C980,170 1100,215 1200,195 L1200,260 L0,260 Z"/>
-  <path fill="#0d1117" d="M0,225 C320,195 560,245 840,210 C1020,188 1120,222 1200,210 L1200,260 L0,260 Z"/>
+  <!-- Monospace handle pill -->
+  <rect x="520" y="34" width="160" height="26" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="600" y="51" text-anchor="middle" class="pill-text">@Nithinraj070</text>
 
-  <!-- Crisp accent line -->
-  <rect class="pulse" x="250" y="164" width="700" height="1.5" fill="url(#accentLine)"/>
-
-  <!-- Typography -->
-  <text x="600" y="108" text-anchor="middle" class="name">Nithinraj P</text>
-  <text x="600" y="144" text-anchor="middle" class="role">SOFTWARE DEVELOPER  •  SECURITY  •  MOBILE</text>
+  <!-- Name & Role -->
+  <text x="600" y="114" text-anchor="middle" class="title">Nithinraj P</text>
+  <text x="600" y="148" text-anchor="middle" class="subtitle">SECURITY TOOLING  •  MOBILE  •  BACKEND</text>
 </svg>
