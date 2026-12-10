@@ -1,12 +1,12 @@
 <!-- Animated Header -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=220&section=header&text=Nithinraj%20P&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Software%20Developer%20%E2%80%A2%20Security%20%26%20Mobile&descAlignY=58&descSize=18" width="100%" />
+  <img src="https://raw.githubusercontent.com/Nithinraj070/Nithinraj070/main/assets/header.svg" width="100%" alt="Nithinraj P — Software Developer" />
 </div>
 
 <!-- Typing Animation -->
 <div align="center">
   <a href="https://github.com/Nithinraj070">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3000&pause=850&color=00E5FF&center=true&vCenter=true&width=700&lines=Building+CTFProof+for+safe+CTF+challenge+releases;Shipping+GameMetrics+for+Android+on+Google+Play;Writing+Go%2C+Java%2C+Python+%26+Flutter;Focused+on+security%2C+backend+systems+%26+mobile" alt="Typing animation" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=850&color=00E5FF&center=true&vCenter=true&width=760&lines=Building+CTFProof+for+safe+CTF+releases;Shipping+GameMetrics+for+Android+on+Google+Play;Writing+Go%2C+Java%2C+Python+%26+Flutter;Focused+on+security%2C+backend+%26+mobile" alt="Typing animation" />
   </a>
 </div>
 
@@ -74,11 +74,7 @@ I'm **Nithinraj P**, a software developer building security tooling, mobile apps
 ## Tech Stack
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=go,java,python,dart,flutter,ts,js,html,css,mysql,postgres,git,github,vscode,windows&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=go,java,python,dart,flutter,ts,js,html,css,mysql,postgres,git,github,vscode,windows&theme=light" />
-    <img src="https://skillicons.dev/icons?i=go,java,python,dart,flutter,ts,js,html,css,mysql,postgres,git,github,vscode,windows&theme=dark" alt="Tech Stack" />
-  </picture>
+  <img src="https://skillicons.dev/icons?i=go,java,python,dart,flutter,ts,js,html,css,mysql,postgres,git,github,vscode,windows&theme=dark" alt="Tech Stack" />
 </div>
 
 ---
@@ -141,6 +137,7 @@ I'm **Nithinraj P**, a software developer building security tooling, mobile apps
   <a href="https://play.google.com/store/apps/details?id=com.gamemetrics.app"><img src="https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="Google Play" /></a>
 </div>
 
+<!-- Animated Footer -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" />
+  <img src="https://raw.githubusercontent.com/Nithinraj070/Nithinraj070/main/assets/footer.svg" width="100%" alt="Footer wave" />
 </div>

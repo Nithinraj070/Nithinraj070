@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="260" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2027"/>
+      <stop offset="50%" stop-color="#203a43"/>
+      <stop offset="100%" stop-color="#2c5364"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#00acc1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      fill: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 19px;
+      font-weight: 400;
+      fill: #b2ebf2;
+      letter-spacing: 1px;
+    }
+    .wave1 {
+      animation: drift1 9s ease-in-out infinite alternate;
+    }
+    .wave2 {
+      animation: drift2 12s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-40px); }
+    }
+    @keyframes drift2 {
+      0% { transform: translateX(-30px); }
+      100% { transform: translateX(20px); }
+    }
+  </style>
+
+  <!-- Main waved background -->
+  <path fill="url(#bgGrad)" d="M0,0 L1200,0 L1200,195 C1020,245 840,165 600,205 C360,245 180,175 0,210 Z"/>
+
+  <!-- Subtle animated accent waves -->
+  <path class="wave1" fill="url(#waveGrad)" d="M0,185 C220,235 420,160 660,200 C900,240 1080,175 1260,205 L1260,235 C1040,205 860,255 620,215 C380,175 180,245 0,215 Z"/>
+  <path class="wave2" fill="#00e5ff" fill-opacity="0.08" d="M-40,205 C200,165 440,240 700,195 C960,150 1100,225 1240,190 L1240,225 C1060,250 880,185 640,220 C400,255 180,195 -40,230 Z"/>
+
+  <!-- Text -->
+  <text x="50%" y="102" text-anchor="middle" class="title">Nithinraj P</text>
+  <text x="50%" y="142" text-anchor="middle" class="subtitle">Software Developer • Security &amp; Mobile</text>
+</svg>
