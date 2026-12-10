@@ -74,7 +74,7 @@ I'm **Nithinraj P**, a software developer building security tooling, mobile apps
 ## Tech Stack
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=go,java,python,dart,flutter,ts,git,github,vscode&theme=dark" alt="Tech Stack" />
+  <img src="https://skillicons.dev/icons?i=java,python,dart,flutter,git&theme=dark" alt="Tech Stack" />
 </div>
 
 ---
