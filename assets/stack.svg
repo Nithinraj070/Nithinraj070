@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 124" width="100%" height="124">
+  <style>
+    .kicker { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.5px; }
+    .num { font-family: "SFMono-Regular", Consolas, monospace; font-size: 10.5px; fill: #6e7681; }
+    .label { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12.5px; font-weight: 600; fill: #e6edf3; }
+  </style>
+
+  <rect x="1" y="1" width="998" height="122" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="36" y="30" class="kicker">CORE STACK</text>
+  <text x="964" y="30" text-anchor="end" class="kicker">5 TOOLS</text>
+  <line x1="36" y1="40" x2="964" y2="40" stroke="#21262d" stroke-width="1"/>
+
+  <!-- 01 Java -->
+  <g transform="translate(115, 56)">
+    <text x="0" y="0" text-anchor="middle" class="num">01</text>
+    <path d="M-9 12 H7 V22 C7 26.5 3.5 29 -1 29 C-5.5 29 -9 26.5 -9 22 Z M7 14 H10 C12 14 13 15.5 13 17.5 C13 19.5 12 21 10 21 H7" fill="none" stroke="#f0f6fc" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="0" y="48" text-anchor="middle" class="label">java</text>
+  </g>
+
+  <!-- 02 Python -->
+  <g transform="translate(307, 56)">
+    <text x="0" y="0" text-anchor="middle" class="num">02</text>
+    <path d="M-8 14 C-8 11 -5 10 0 10 C5 10 8 11 8 14 V19 H-2 C-6 19 -8 21 -8 24 V26 H8 C8 29 5 30 0 30 C-5 30 -8 29 -8 26" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="48" text-anchor="middle" class="label">python</text>
+  </g>
+
+  <!-- 03 Dart -->
+  <g transform="translate(500, 56)">
+    <text x="0" y="0" text-anchor="middle" class="num">03</text>
+    <polygon points="-9,18 1,10 10,16 10,26 1,30 -9,22" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="0" y="48" text-anchor="middle" class="label">dart</text>
+  </g>
+
+  <!-- 04 Flutter -->
+  <g transform="translate(692, 56)">
+    <text x="0" y="0" text-anchor="middle" class="num">04</text>
+    <path d="M-8 20 L2 10 H9 L-3 22 Z M-3 24 L2 19 H9 L2 26 L9 30 H2 Z" fill="none" stroke="#f0f6fc" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="0" y="48" text-anchor="middle" class="label">flutter</text>
+  </g>
+
+  <!-- 05 Git -->
+  <g transform="translate(885, 56)">
+    <text x="0" y="0" text-anchor="middle" class="num">05</text>
+    <circle cx="-5" cy="14" r="2.5" fill="none" stroke="#3fb950" stroke-width="1.6"/>
+    <circle cx="-5" cy="27" r="2.5" fill="none" stroke="#3fb950" stroke-width="1.6"/>
+    <circle cx="6" cy="20" r="2.5" fill="none" stroke="#3fb950" stroke-width="1.6"/>
+    <path d="M-5 16.5 V24.5 M-3 15.5 L4 18.5" fill="none" stroke="#3fb950" stroke-width="1.6"/>
+    <text x="0" y="48" text-anchor="middle" class="label">git</text>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 264" width="100%" height="264">
+  <style>
+    .kicker { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.5px; }
+    .big-num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 32px; font-weight: 700; fill: #f0f6fc; letter-spacing: -0.5px; }
+    .mono-label { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #c9d1d9; }
+    .mono-dim { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; fill: #6e7681; }
+    .mono-accent { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; fill: #58a6ff; }
+    .item-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 600; fill: #f0f6fc; }
+    .item-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #8b949e; }
+  </style>
+
+  <!-- Outer Container -->
+  <rect x="1" y="1" width="998" height="262" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <line x1="485" y1="22" x2="485" y2="242" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Left Panel: Numbers & Languages -->
+  <text x="36" y="34" class="kicker">OVERVIEW</text>
+  <text x="415" y="34" text-anchor="end" class="mono-dim">public github</text>
+
+  <text x="36" y="74" class="big-num">0</text>
+  <text x="36" y="92" class="kicker">STARS</text>
+
+  <text x="165" y="74" class="big-num">9</text>
+  <text x="165" y="92" class="kicker">REPOS</text>
+
+  <text x="295" y="74" class="big-num">4</text>
+  <text x="295" y="92" class="kicker">FOLLOWERS</text>
+
+  <text x="36" y="114" class="kicker">LANGUAGES BY BYTES</text>
+  
+    <text x="36" y="132" class="mono-label">go</text>
+    <rect x="130" y="124" width="250" height="5" rx="2.5" fill="#161b22"/>
+    <rect x="130" y="124" width="187" height="5" rx="2.5" fill="#58a6ff"/>
+    <text x="415" y="132" text-anchor="end" class="mono-dim">75%</text>
+    <text x="36" y="156" class="mono-label">python</text>
+    <rect x="130" y="148" width="250" height="5" rx="2.5" fill="#161b22"/>
+    <rect x="130" y="148" width="52" height="5" rx="2.5" fill="#58a6ff"/>
+    <text x="415" y="156" text-anchor="end" class="mono-dim">21%</text>
+    <text x="36" y="180" class="mono-label">astro</text>
+    <rect x="130" y="172" width="250" height="5" rx="2.5" fill="#161b22"/>
+    <rect x="130" y="172" width="10" height="5" rx="2.5" fill="#58a6ff"/>
+    <text x="415" y="180" text-anchor="end" class="mono-dim">4%</text>
+    <text x="36" y="204" class="mono-label">javascript</text>
+    <rect x="130" y="196" width="250" height="5" rx="2.5" fill="#161b22"/>
+    <rect x="130" y="196" width="8" height="5" rx="2.5" fill="#58a6ff"/>
+    <text x="415" y="204" text-anchor="end" class="mono-dim">1%</text>
+    <text x="36" y="228" class="mono-label">typescript</text>
+    <rect x="130" y="220" width="250" height="5" rx="2.5" fill="#161b22"/>
+    <rect x="130" y="220" width="8" height="5" rx="2.5" fill="#58a6ff"/>
+    <text x="415" y="228" text-anchor="end" class="mono-dim">0%</text>
+
+  <!-- Right Panel: Recent Pushes -->
+  <text x="530" y="34" class="kicker">RECENT PUSHES</text>
+  <text x="964" y="34" text-anchor="end" class="mono-dim">updated 2026-12-10 12:41 UTC</text>
+  
+    <text x="530" y="78" class="mono-accent">12.10</text>
+    <text x="582" y="78" class="item-title">Smart-Waste-Management-Dashboard</text>
+    <text x="964" y="78" text-anchor="end" class="mono-dim">javascript</text>
+    <text x="582" y="93" class="item-desc">Real-time waste segregation dashboard built...</text>
+    <text x="530" y="114" class="mono-accent">12.10</text>
+    <text x="582" y="114" class="item-title">GameVault</text>
+    <text x="964" y="114" text-anchor="end" class="mono-dim">html</text>
+    <text x="582" y="129" class="item-desc">Steam game tracker built with Flask</text>
+    <text x="530" y="150" class="mono-accent">12.10</text>
+    <text x="582" y="150" class="item-title">CTFProof-v1</text>
+    <text x="964" y="150" text-anchor="end" class="mono-dim">go</text>
+    <text x="582" y="165" class="item-desc">Offline-first Windows CLI for validating CT...</text>
+    <text x="530" y="186" class="mono-accent">11.04</text>
+    <text x="582" y="186" class="item-title">arrow-escape-privacy-policy</text>
+    <text x="964" y="186" text-anchor="end" class="mono-dim">html</text>
+    <text x="582" y="201" class="item-desc">Privacy policy page for the Arrow Escape An...</text>
+    <text x="530" y="222" class="mono-accent">10.15</text>
+    <text x="582" y="222" class="item-title">library-management-system</text>
+    <text x="964" y="222" text-anchor="end" class="mono-dim">python</text>
+    <text x="582" y="237" class="item-desc">Flask and MySQL library management system w...</text>
+</svg>

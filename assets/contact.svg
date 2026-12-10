@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 132" width="100%" height="132">
+  <style>
+    .kicker { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; fill: #6e7681; letter-spacing: 1.5px; }
+    .name { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 24px; font-weight: 700; fill: #f0f6fc; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #8b949e; }
+    .key { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #6e7681; }
+    .val { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; fill: #e6edf3; }
+  </style>
+
+  <rect x="1" y="1" width="998" height="130" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+
+  <text x="40" y="38" class="kicker">CONNECT</text>
+  <text x="40" y="72" class="name">Nithinraj P</text>
+  <text x="40" y="98" class="sub">Open to collaborating on security tools and mobile apps.</text>
+
+  <text x="580" y="42" class="key">email</text>
+  <text x="665" y="42" class="val">pnithinraj07@gmail.com</text>
+
+  <text x="580" y="66" class="key">github</text>
+  <text x="665" y="66" class="val">github.com/Nithinraj070</text>
+
+  <text x="580" y="90" class="key">linkedin</text>
+  <text x="665" y="90" class="val">linkedin.com/in/nithinraj-p-a177a9421</text>
+
+  <text x="580" y="114" class="key">play</text>
+  <text x="665" y="114" class="val">GameMetrics on Google Play</text>
+</svg>
