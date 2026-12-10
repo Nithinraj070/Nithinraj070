@@ -127,7 +127,9 @@ def render_stats(data: dict) -> str:
     <text x="548" y="{y}" class="mono-label">{escape(name)}</text>
     <text x="960" y="{y}" text-anchor="end" class="mono-dim">{pct}%</text>
     <rect x="532" y="{y + 7}" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect class="bar-grow" style="animation-delay:{delay}" x="532" y="{y + 7}" width="{bar_w}" height="6" rx="3" fill="{color}" opacity="0.9"/>""")
+    <rect x="532" y="{y + 7}" width="{bar_w}" height="6" rx="3" fill="{color}" opacity="0.92">
+      <animate attributeName="width" values="0;{bar_w};{bar_w};0" keyTimes="0;0.25;0.88;1" dur="6s" begin="{delay}" repeatCount="indefinite"/>
+    </rect>""")
         y += 32
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 206" width="100%" height="206">
@@ -204,8 +206,8 @@ def render_heatmap(data: dict) -> str:
             lvl = day.get("contributionLevel", "NONE")
             color = level_colors.get(lvl, "#161b22")
             if lvl != "NONE":
-                delay = f"{(wi / 52.0) * 7.0:.2f}s"
-                cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{color}" class="active-cell" style="animation-delay:{delay}"/>')
+                delay = f"{(wi / 52.0) * 5.0:.2f}s"
+                cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{color}"><animate attributeName="opacity" values="0.4;1;0.4;0.4" keyTimes="0;0.12;0.28;1" dur="5s" begin="{delay}" repeatCount="indefinite"/></rect>')
             else:
                 cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{color}"/>')
 
@@ -254,7 +256,12 @@ def render_heatmap(data: dict) -> str:
 
   <!-- Animated Radar Sweep across the heatmap -->
   <g clip-path="url(#gridClip)">
-    <rect class="scanner" x="54" y="56" width="110" height="124" fill="url(#scanBeam)"/>
+    <rect x="-120" y="56" width="120" height="124" fill="url(#scanBeam)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="1120 0" dur="5s" repeatCount="indefinite"/>
+    </rect>
+    <line x1="-2" y1="56" x2="-2" y2="180" stroke="#79c0ff" stroke-opacity="0.45" stroke-width="1.5">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="1120 0" dur="5s" repeatCount="indefinite"/>
+    </line>
   </g>
 
   <text x="836" y="191" class="mono-dim">Less</text>
