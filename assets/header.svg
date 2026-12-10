@@ -1,56 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="260" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="260" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f2027"/>
-      <stop offset="50%" stop-color="#203a43"/>
-      <stop offset="100%" stop-color="#2c5364"/>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#112233"/>
+      <stop offset="60%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#0366d6" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#0366d6" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
-      <stop offset="50%" stop-color="#00acc1" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.18"/>
-    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#30363d" fill-opacity="0.45"/>
+    </pattern>
   </defs>
 
   <style>
-    .title {
+    .name {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 56px;
+      font-size: 54px;
       font-weight: 700;
-      fill: #ffffff;
-      letter-spacing: 0.5px;
+      fill: #f0f6fc;
+      letter-spacing: 0.8px;
     }
-    .subtitle {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 19px;
-      font-weight: 400;
-      fill: #b2ebf2;
-      letter-spacing: 1px;
+    .role {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 16px;
+      font-weight: 500;
+      fill: #8b949e;
+      letter-spacing: 2.2px;
     }
-    .wave1 {
-      animation: drift1 9s ease-in-out infinite alternate;
+    .bracket {
+      stroke: #30363d;
+      stroke-width: 1.5;
+      fill: none;
     }
-    .wave2 {
-      animation: drift2 12s ease-in-out infinite alternate;
+    .pulse {
+      animation: sweep 6s ease-in-out infinite alternate;
     }
-    @keyframes drift1 {
-      0% { transform: translateX(0px); }
-      100% { transform: translateX(-40px); }
-    }
-    @keyframes drift2 {
-      0% { transform: translateX(-30px); }
-      100% { transform: translateX(20px); }
+    @keyframes sweep {
+      0% { opacity: 0.45; transform: translateY(0px); }
+      100% { opacity: 0.95; transform: translateY(-2px); }
     }
   </style>
 
-  <!-- Main waved background -->
-  <path fill="url(#bgGrad)" d="M0,0 L1200,0 L1200,195 C1020,245 840,165 600,205 C360,245 180,175 0,210 Z"/>
+  <!-- Seamless GitHub Dark background -->
+  <rect width="1200" height="260" fill="url(#glow)"/>
+  <rect width="1200" height="220" fill="url(#grid)"/>
 
-  <!-- Subtle animated accent waves -->
-  <path class="wave1" fill="url(#waveGrad)" d="M0,185 C220,235 420,160 660,200 C900,240 1080,175 1260,205 L1260,235 C1040,205 860,255 620,215 C380,175 180,245 0,215 Z"/>
-  <path class="wave2" fill="#00e5ff" fill-opacity="0.08" d="M-40,205 C200,165 440,240 700,195 C960,150 1100,225 1240,190 L1240,225 C1060,250 880,185 640,220 C400,255 180,195 -40,230 Z"/>
+  <!-- Subtle architectural corner brackets -->
+  <path class="bracket" d="M 60 56 L 60 36 L 90 36"/>
+  <path class="bracket" d="M 1140 56 L 1140 36 L 1110 36"/>
+  <path class="bracket" d="M 60 174 L 60 194 L 90 194"/>
+  <path class="bracket" d="M 1140 174 L 1140 194 L 1110 194"/>
 
-  <!-- Text -->
-  <text x="50%" y="102" text-anchor="middle" class="title">Nithinraj P</text>
-  <text x="50%" y="142" text-anchor="middle" class="subtitle">Software Developer • Security &amp; Mobile</text>
+  <!-- Subtle dark wave horizon -->
+  <path fill="#161b22" fill-opacity="0.75" d="M0,210 C280,175 480,235 760,198 C980,170 1100,215 1200,195 L1200,260 L0,260 Z"/>
+  <path fill="#0d1117" d="M0,225 C320,195 560,245 840,210 C1020,188 1120,222 1200,210 L1200,260 L0,260 Z"/>
+
+  <!-- Crisp accent line -->
+  <rect class="pulse" x="250" y="164" width="700" height="1.5" fill="url(#accentLine)"/>
+
+  <!-- Typography -->
+  <text x="600" y="108" text-anchor="middle" class="name">Nithinraj P</text>
+  <text x="600" y="144" text-anchor="middle" class="role">SOFTWARE DEVELOPER  •  SECURITY  •  MOBILE</text>
 </svg>
