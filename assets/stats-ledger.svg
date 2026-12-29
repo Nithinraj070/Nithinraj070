@@ -15,11 +15,11 @@
   <text x="36" y="34" class="kicker">GITHUB SNAPSHOT</text>
 
   <rect x="36" y="50" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-  <text x="54" y="80" class="big-num">433</text>
+  <text x="54" y="80" class="big-num">438</text>
   <text x="54" y="99" class="kicker">CONTRIBUTIONS</text>
 
   <rect x="252" y="50" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-  <text x="270" y="80" class="big-num">47</text>
+  <text x="270" y="80" class="big-num">48</text>
   <text x="270" y="99" class="kicker">ACTIVE DAYS</text>
 
   <rect x="36" y="124" width="200" height="62" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
@@ -32,28 +32,28 @@
 
   <!-- Right: Language Breakdown -->
   <text x="532" y="34" class="kicker">LANGUAGE MIX</text>
-  <text x="960" y="34" text-anchor="end" class="mono-dim">2026-12-29 01:28 UTC</text>
+  <text x="960" y="34" text-anchor="end" class="mono-dim">2026-12-29 14:31 UTC</text>
   
     <circle cx="536" cy="70" r="4" fill="#00ADD8"/>
     <text x="548" y="74" class="mono-label">Go</text>
-    <text x="960" y="74" text-anchor="end" class="mono-dim">66%</text>
+    <text x="960" y="74" text-anchor="end" class="mono-dim">60%</text>
     <rect x="532" y="81" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="81" width="204" height="6" rx="3" fill="#00ADD8" opacity="0.92">
-      <animate attributeName="width" values="0;204;204;0" keyTimes="0;0.25;0.88;1" dur="6s" begin="0.00s" repeatCount="indefinite"/>
+    <rect x="532" y="81" width="186" height="6" rx="3" fill="#00ADD8" opacity="0.92">
+      <animate attributeName="width" values="0;186;186;0" keyTimes="0;0.25;0.88;1" dur="6s" begin="0.00s" repeatCount="indefinite"/>
     </rect>
-    <circle cx="536" cy="102" r="4" fill="#3178c6"/>
-    <text x="548" y="106" class="mono-label">TypeScript</text>
-    <text x="960" y="106" text-anchor="end" class="mono-dim">18%</text>
+    <circle cx="536" cy="102" r="4" fill="#f1e05a"/>
+    <text x="548" y="106" class="mono-label">JavaScript</text>
+    <text x="960" y="106" text-anchor="end" class="mono-dim">19%</text>
     <rect x="532" y="113" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="113" width="55" height="6" rx="3" fill="#3178c6" opacity="0.92">
-      <animate attributeName="width" values="0;55;55;0" keyTimes="0;0.25;0.88;1" dur="6s" begin="0.25s" repeatCount="indefinite"/>
+    <rect x="532" y="113" width="58" height="6" rx="3" fill="#f1e05a" opacity="0.92">
+      <animate attributeName="width" values="0;58;58;0" keyTimes="0;0.25;0.88;1" dur="6s" begin="0.25s" repeatCount="indefinite"/>
     </rect>
     <circle cx="536" cy="134" r="4" fill="#3572A5"/>
     <text x="548" y="138" class="mono-label">Python</text>
-    <text x="960" y="138" text-anchor="end" class="mono-dim">13%</text>
+    <text x="960" y="138" text-anchor="end" class="mono-dim">18%</text>
     <rect x="532" y="145" width="428" height="6" rx="3" fill="#161b22"/>
-    <rect x="532" y="145" width="40" height="6" rx="3" fill="#3572A5" opacity="0.92">
-      <animate attributeName="width" values="0;40;40;0" keyTimes="0;0.25;0.88;1" dur="6s" begin="0.50s" repeatCount="indefinite"/>
+    <rect x="532" y="145" width="55" height="6" rx="3" fill="#3572A5" opacity="0.92">
+      <animate attributeName="width" values="0;55;55;0" keyTimes="0;0.25;0.88;1" dur="6s" begin="0.50s" repeatCount="indefinite"/>
     </rect>
     <circle cx="536" cy="166" r="4" fill="#58a6ff"/>
     <text x="548" y="170" class="mono-label">Astro</text>
